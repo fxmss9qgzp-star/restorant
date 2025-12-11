@@ -1,0 +1,319 @@
+/* =====================================
+   Жалпы стильдер – барлық беттер үшін
+===================================== */
+:root {
+    --gold: #d4af37;
+    --gold-light: #e8c96f;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #0d0d0d; /* қара фон */
+    font-family: 'Segoe UI', sans-serif;
+    color: #f2f2f2;
+}
+
+.header {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(to bottom, #000, #111);
+    border-bottom: 1px solid var(--gold);
+}
+
+.header h1.logo {
+    font-size: 42px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.header nav a {
+    color: var(--gold-light);
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.header nav a:hover {
+    color: white;
+    text-shadow: 0 0 8px var(--gold);
+}
+
+/* =====================================
+   Menu бетінің стилі
+===================================== */
+body.menu-page {
+    background: #0d0d0d; /* фон тек менюде де қара */
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* екі баған */
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+.menu-card {
+    background: #111;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+    transition: transform 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(212,175,55,0.5);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 200px; /* біркелкі биіктік */
+    object-fit: cover;
+}
+
+.menu-info {
+    padding: 15px;
+    color: #f2f2f2;
+    text-align: center;
+}
+
+.menu-info h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.menu-info p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    min-height: 40px;
+}
+
+.menu-info .price {
+    font-weight: bold;
+    color: var(--gold-light);
+}
+
+/* =====================================
+   Hero бөлім (index.php басты бет)
+===================================== */
+.hero {
+    height: 70vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: white;
+    text-shadow: 0 0 30px black;
+}
+
+.gold-glow {
+    color: var(--gold);
+    animation: glow 3s infinite ease-in-out;
+}
+
+@keyframes glow {
+    0% { text-shadow:0 0 5px rgba(212,175,55,0.5); }
+    50% { text-shadow:0 0 20px rgba(212,175,55,1); }
+    100% { text-shadow:0 0 5px rgba(212,175,55,0.5); }
+}
+
+/* =====================================
+   Брондау беті (reserve.php)
+===================================== */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: 40px auto;
+    gap: 15px;
+}
+
+form input, form button {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--gold);
+    font-size: 16px;
+}
+
+form input {
+    background: #111;
+    color: #f2f2f2;
+}
+
+form button {
+    background: var(--gold);
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: var(--gold-light);
+}
+
+/* =====================================
+   Admin беті (login.php, admin.php)
+===================================== */
+.admin-container {
+    max-width: 400px;
+    margin: 50px auto;
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--gold);
+    color: #f2f2f2;
+}
+
+.admin-container input, .admin-container button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid var(--gold);
+    font-size: 16px;
+}
+
+.admin-container button {
+    background: var(--gold);
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.admin-container button:hover {
+    background: var(--gold-light);
+}
+/* =====================================
+   Басты бетке арналған стильдер (index.php)
+===================================== */
+body.home-page .hero {
+    height: 70vh;
+    background-image: url('assets/images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+body.home-page .hero-logo {
+    width: 120px;
+    margin-bottom: 20px;
+    z-index: 2;
+}
+
+body.home-page .gold-glow {
+    color: #d4af37;
+    font-size: 48px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(212,175,55,0.5), 0 0 20px rgba(212,175,55,0.3);
+    animation: glow 3s infinite ease-in-out, floatText 6s infinite ease-in-out;
+    z-index: 2;
+}
+
+body.home-page .hero-subtitle {
+    color: #e8c96f;
+    font-size: 18px;
+    margin-top: 10px;
+    z-index: 2;
+}
+
+/* Sparkle эффект */
+body.home-page .sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #d4af37;
+    border-radius: 50%;
+    animation: sparkleAnim 3s infinite;
+    opacity: 0.8;
+}
+
+body.home-page .sparkle:nth-child(1) { top: 30%; left: 20%; animation-delay: 0s; }
+body.home-page .sparkle:nth-child(2) { top: 50%; left: 80%; animation-delay: 1s; }
+body.home-page .sparkle:nth-child(3) { top: 70%; left: 40%; animation-delay: 2s; }
+
+/* Keyframes */
+@keyframes sparkleAnim {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+    50% { transform: scale(1.5) rotate(45deg); opacity: 1; }
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow:0 0 10px rgba(212,175,55,0.5), 0 0 20px rgba(212,175,55,0.3); }
+    50% { text-shadow:0 0 25px rgba(212,175,55,1), 0 0 40px rgba(212,175,55,0.6); }
+}
+
+@keyframes floatText {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+/* ================================
+   MENU беті – Gold Modern Effect
+================================ */
+
+body.menu-page .menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 40px 25px;
+}
+
+body.menu-page .menu-card {
+    background: #111;
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.4s;
+    box-shadow: 0 0 15px rgba(212,175,55,0.3);
+}
+
+body.menu-page .menu-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 25px rgba(212,175,55,0.5);
+}
+
+body.menu-page .menu-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    filter: brightness(0.85);
+    transition: 0.4s;
+}
+
+body.menu-page .menu-card:hover img {
+    filter: brightness(1);
+}
+
+body.menu-page .menu-info {
+    padding: 15px;
+    text-align: center;
+}
+
+body.menu-page .menu-info h3 {
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+body.menu-page .menu-info .price {
+    margin-top: 10px;
+    color: var(--gold-light);
+    font-size: 18px;
+    font-weight: bold;
+}
+  
